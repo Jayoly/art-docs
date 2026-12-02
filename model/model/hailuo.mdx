@@ -72,3 +72,22 @@ response = requests.post(url, headers=headers, json=payload)
 print("Status:", response.status_code)
 print("Response:", response.text)
 ```
+
+### 根据任务id查询任务结果
+#### curl 调用
+
+```bash
+curl --request GET \
+  --url https://www.autodl.art/api/v1/minimax/v2/query/video_generation/{task_id} \
+  --header 'Authorization: Bearer <token>'
+```
+
+#### python 调用
+
+```python
+import requests
+url = "https://www.autodl.art/api/v1/minimax/v2/query/video_generation/{task_id}"
+headers = {"Authorization": "Bearer <token>"}
+response = requests.get(url, headers=headers)
+print(response.text)
+```
